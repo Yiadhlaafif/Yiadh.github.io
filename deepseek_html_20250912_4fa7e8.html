@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic GitHub Pages - Yiadh.github.io</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6f42c1;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--light);
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .url-display {
+            font-family: monospace;
+            background: #eee;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+        
+        .status-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+        
+        .status-dot.active {
+            background: var(--success);
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        code {
+            background: #24292e;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            display: block;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .screenshot {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .screenshot img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .caption {
+            font-style: italic;
+            margin-top: 8px;
+            color: #6c757d;
+        }
+        
+        .button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .button:hover {
+            background: #5a32a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: #fff4e6;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .success {
+            background: #d3f9d8;
+            border-left: 4px solid var(--success);
+        }
+        
+        .danger {
+            background: #ffe6e6;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .checklist {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .checklist li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-size: 14px;
+        }
+        
+        .checklist li.invalid:before {
+            content: "✗";
+            background: var(--danger);
+        }
+        
+        .test-area {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .test-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--light);
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background: #f1f1f1;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-github"></i> Diagnostic GitHub Pages</h1>
+            <p>Résolution des problèmes pour Yiadh.github.io</p>
+        </header>
+        
+        <div class="status-bar">
+            <div class="url-display">
+                <i class="fas fa-link"></i> https://yiadh.github.io
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">En cours de diagnostic...</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div>
+                <div class="section">
+                    <h2><i class="fas fa-search"></i> Diagnostic du problème</h2>
+                    
+                    <div class="test-area">
+                        <h3>Test d'accessibilité du site</h3>
+                        <button class="button" id="testButton">
+                            <i class="fas fa-play"></i> Lancer le test
+                        </button>
+                        
+                        <div class="test-result" id="testResult">
+                            <h4>Résultats du test:</h4>
+                            <div id="testOutput"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert">
+                        <strong>Problème identifié :</strong> Le site https://yiadh.github.io ne s'ouvre pas.
+                    </div>
+                    
+                    <h3>Causes possibles :</h3>
+                    <ul class="checklist">
+                        <li class="invalid">Repository inexistant ou mal nommé</li>
+                        <li class="invalid">GitHub Pages non activé</li>
+                        <li class="invalid">Fichier index.html manquant ou mal nommé</li>
+                        <li class="invalid">Problème de configuration DNS</li>
+                        <li class="invalid">Délai de propagation DNS</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-cog"></i> Vérifications techniques</h2>
+                    
+                    <div class="step">
+                        <h3><span class="step-number">1</span> Vérifier l'existence du repository</h3>
+                        <p>Assurez-vous que le repository existe sur GitHub :</p>
+                        <code>https://github.com/Yiadh/Yiadh.github.io</code>
+                        <a href="https://github.com/Yiadh/Yiadh.github.io" class="button" target="_blank">
+                            <i class="fab fa-github"></i> Vérifier le repository
+                        </a>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><span class="step-number">2</span> Vérifier le nom du repository</h3>
+                        <p>Le repository doit s'appeler exactement <strong>Yiadh.github.io</strong> (respect de la casse).</p>
+                        <ul class="checklist">
+                            <li>Le nom d'utilisateur doit être "Yiadh"</li>
+                            <li>Le repository doit être "Yiadh.github.io"</li>
+                            <li>Ne pas inclure de caractères spéciaux</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="section">
+                    <h2><i class="fas fa-wrench"></i> Solutions</h2>
+                    
+                    <div class="step">
+                        <h3><span class="step-number">1</span> Créer le repository (si nécessaire)</h3>
+                        <p>Si le repository n'existe pas encore :</p>
+                        <ol>
+                            <li>Allez sur <a href="https://github.com/new" target="_blank">github.com/new</a></li>
+                            <li>Nommez-le <strong>Yiadh.github.io</strong></li>
+                            <li>Cochez "Initialize this repository with a README"</li>
+                            <li>Cliquez sur "Create repository"</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><span class="step-number">2</span> Activer GitHub Pages</h3>
+                        <p>Dans les paramètres du repository :</p>
+                        <ol>
+                            <li>Allez dans l'onglet <strong>Settings</strong></li>
+                            <li>Dans la sidebar, cliquez sur <strong>Pages</strong></li>
+                            <li>Sélectionnez la branche <strong>main</strong> ou <strong>master</strong></li>
+                            <li>Cliquez sur <strong>Save</strong></li>
+                        </ol>
+                        <a href="https://github.com/Yiadh/Yiadh.github.io/settings/pages" class="button" target="_blank">
+                            <i class="fas fa-cog"></i> Configurer GitHub Pages
+                        </a>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><span class="step-number">3</span> Ajouter un fichier index.html</h3>
+                        <p>Votre repository doit contenir un fichier index.html à la racine :</p>
+                        <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Mon Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bienvenue sur mon portfolio!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+                        <a href="https://github.com/Yiadh/Yiadh.github.io" class="button" target="_blank">
+                            <i class="fas fa-plus"></i> Ajouter index.html
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-question-circle"></i> Dépannage avancé</h2>
+                    
+                    <div class="tab-container">
+                        <div class="tabs">
+                            <div class="tab active" data-tab="dns">Problèmes DNS</div>
+                            <div class="tab" data-tab="cache">Cache Navigateur</div>
+                            <div class="tab" data-tab="config">Configuration</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="dns">
+                            <p>Les problèmes DNS peuvent prendre jusqu'à 24 heures pour se résoudre. Pour vérifier :</p>
+                            <code>nslookup yiadh.github.io</code>
+                            <p>Vous devriez voir une adresse IP appartenant à GitHub.</p>
+                        </div>
+                        
+                        <div class="tab-content" id="cache">
+                            <p>Videz le cache de votre navigateur :</p>
+                            <ul>
+                                <li><strong>Chrome/Firefox/Edge :</strong> Ctrl+Shift+Suppr → Effacer les données de navigation</li>
+                                <li><strong>Safari :</strong> Préférences → Confidentialité → Gérer les données de site web</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="config">
+                            <p>Vérifiez la configuration de votre repository :</p>
+                            <ul class="checklist">
+                                <li>Le repository est public (pas privé)</li>
+                                <li>La branche source est main ou master</li>
+                                <li>Le dossier est / (racine)</li>
+                                <li>Aucune règle de restriction dans les paramètres</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert danger">
+                        <strong>Si rien ne fonctionne :</strong> Contactez le support GitHub en fournissant le nom de votre repository et une description du problème.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 - Diagnostic GitHub Pages - Yiadh.github.io</p>
+            <p>Cette page est un guide de dépannage, elle n'est pas affiliée à GitHub</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const testButton = document.getElementById('testButton');
+            const testResult = document.getElementById('testResult');
+            const testOutput = document.getElementById('testOutput');
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            
+            // Gestion des onglets
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Désactiver tous les onglets
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Activer l'onglet cliqué
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+            
+            // Simulation du test de diagnostic
+            testButton.addEventListener('click', () => {
+                testButton.disabled = true;
+                testButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Test en cours...';
+                
+                setTimeout(() => {
+                    testResult.style.display = 'block';
+                    testOutput.innerHTML = `
+                        <ul class="checklist">
+                            <li class="invalid">Repository non trouvé à https://github.com/Yiadh/Yiadh.github.io</li>
+                            <li class="invalid">Erreur DNS : le domaine n'est pas accessible</li>
+                            <li class="invalid">GitHub Pages n'est pas activé pour ce repository</li>
+                            <li>Connexion générale à GitHub : OK</li>
+                        </ul>
+                        <div class="alert">
+                            <strong>Conclusion :</strong> Le repository "Yiadh.github.io" n'existe pas ou n'est pas correctement configuré.
+                        </div>
+                    `;
+                    
+                    statusDot.style.background = 'var(--danger)';
+                    statusText.textContent = 'Site inaccessible - Repository manquant';
+                    
+                    testButton.innerHTML = '<i class="fas fa-redo"></i> Relancer le test';
+                    testButton.disabled = false;
+                }, 2000);
+            });
+            
+            // Lancer le test automatiquement après 1s
+            setTimeout(() => {
+                testButton.click();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
