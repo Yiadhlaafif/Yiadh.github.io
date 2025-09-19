@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diagnostic GitHub Pages - Yiadh.github.io</title>
+    <title>Mon Portfolio | Développeur Web</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Variables et réinitialisation */
         :root {
-            --primary: #6f42c1;
-            --secondary: #2c3e50;
-            --success: #2ecc71;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --light: #f8f9fa;
-            --dark: #343a40;
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #f43f5e;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --transition: all 0.3s ease;
         }
         
         * {
@@ -23,498 +23,683 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
+        html {
+            scroll-behavior: smooth;
+        }
+        
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: var(--light);
             color: var(--dark);
             line-height: 1.6;
-            padding: 20px;
-            min-height: 100vh;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
         }
         
         .container {
+            width: 90%;
             max-width: 1200px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            overflow: hidden;
+            padding: 0 20px;
         }
         
-        header {
-            background: var(--secondary);
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
             color: white;
-            padding: 30px;
-            text-align: center;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
         }
         
-        header h1 {
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
             font-size: 2.5rem;
-            margin-bottom: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
         }
         
-        header p {
-            opacity: 0.9;
-            font-size: 1.1rem;
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
         }
         
-        .status-bar {
+        /* Header et Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
-            background: var(--light);
-            border-bottom: 1px solid #ddd;
         }
         
-        .url-display {
-            font-family: monospace;
-            background: #eee;
-            padding: 10px 15px;
-            border-radius: 5px;
-            font-size: 1.1rem;
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
         }
         
-        .status-indicator {
+        .nav-links {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
-        }
-        
-        .status-dot {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--danger);
-        }
-        
-        .status-dot.active {
-            background: var(--success);
-        }
-        
-        .content {
-            padding: 30px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 30px;
         }
         
-        @media (max-width: 900px) {
-            .content {
-                grid-template-columns: 1fr;
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--secondary);
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .skill-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        
+        .project-info {
+            padding: 20px;
+            background: white;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .project-tag {
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-details i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text {
+                flex: none;
+                width: 100%;
             }
         }
         
-        .section {
-            margin-bottom: 30px;
-            padding: 25px;
-            border-radius: 10px;
-            background: var(--light);
-            border-left: 4px solid var(--primary);
-        }
-        
-        h2 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .step {
-            margin-bottom: 20px;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        .step-number {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 30px;
-            margin-right: 10px;
-            font-weight: bold;
-        }
-        
-        code {
-            background: #24292e;
-            color: #f8f9fa;
-            padding: 15px;
-            border-radius: 6px;
-            display: block;
-            overflow-x: auto;
-            margin: 15px 0;
-            font-family: 'Fira Code', monospace;
-        }
-        
-        .screenshot {
-            text-align: center;
-            margin: 20px 0;
-        }
-        
-        .screenshot img {
-            max-width: 100%;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .caption {
-            font-style: italic;
-            margin-top: 8px;
-            color: #6c757d;
-        }
-        
-        .button {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        
-        .button:hover {
-            background: #5a32a3;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .alert {
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-            background: #fff4e6;
-            border-left: 4px solid var(--warning);
-        }
-        
-        .success {
-            background: #d3f9d8;
-            border-left: 4px solid var(--success);
-        }
-        
-        .danger {
-            background: #ffe6e6;
-            border-left: 4px solid var(--danger);
-        }
-        
-        .checklist {
-            list-style-type: none;
-            margin: 15px 0;
-        }
-        
-        .checklist li {
-            margin-bottom: 10px;
-            padding-left: 30px;
-            position: relative;
-        }
-        
-        .checklist li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 22px;
-            height: 22px;
-            background: var(--success);
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 22px;
-            font-size: 14px;
-        }
-        
-        .checklist li.invalid:before {
-            content: "✗";
-            background: var(--danger);
-        }
-        
-        .test-area {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-        
-        .test-result {
-            margin-top: 15px;
-            padding: 15px;
-            border-radius: 8px;
-            background: #f8f9fa;
-            display: none;
-        }
-        
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: var(--light);
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-        
-        .tab-container {
-            margin-top: 20px;
-        }
-        
-        .tabs {
-            display: flex;
-            border-bottom: 2px solid #ddd;
-            margin-bottom: 20px;
-        }
-        
-        .tab {
-            padding: 12px 20px;
-            cursor: pointer;
-            background: #f1f1f1;
-            border-radius: 5px 5px 0 0;
-            margin-right: 5px;
-        }
-        
-        .tab.active {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1><i class="fab fa-github"></i> Diagnostic GitHub Pages</h1>
-            <p>Résolution des problèmes pour Yiadh.github.io</p>
-        </header>
-        
-        <div class="status-bar">
-            <div class="url-display">
-                <i class="fas fa-link"></i> https://yiadh.github.io
-            </div>
-            <div class="status-indicator">
-                <div class="status-dot" id="statusDot"></div>
-                <span id="statusText">En cours de diagnostic...</span>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Portfolio</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#skills">Compétences</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bonjour, je suis <span>Alex Martin</span></h1>
+                <p>Développeur web passionné par la création d'expériences numériques exceptionnelles. Je transforme vos idées en réalité avec du code créatif et moderne.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn">Voir mes projets</a>
+                    <a href="#contact" class="btn btn-outline">Me contacter</a>
+                </div>
             </div>
         </div>
-        
-        <div class="content">
-            <div>
-                <div class="section">
-                    <h2><i class="fas fa-search"></i> Diagnostic du problème</h2>
-                    
-                    <div class="test-area">
-                        <h3>Test d'accessibilité du site</h3>
-                        <button class="button" id="testButton">
-                            <i class="fas fa-play"></i> Lancer le test
-                        </button>
-                        
-                        <div class="test-result" id="testResult">
-                            <h4>Résultats du test:</h4>
-                            <div id="testOutput"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="alert">
-                        <strong>Problème identifié :</strong> Le site https://yiadh.github.io ne s'ouvre pas.
-                    </div>
-                    
-                    <h3>Causes possibles :</h3>
-                    <ul class="checklist">
-                        <li class="invalid">Repository inexistant ou mal nommé</li>
-                        <li class="invalid">GitHub Pages non activé</li>
-                        <li class="invalid">Fichier index.html manquant ou mal nommé</li>
-                        <li class="invalid">Problème de configuration DNS</li>
-                        <li class="invalid">Délai de propagation DNS</li>
-                    </ul>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Photo de profil">
                 </div>
-                
-                <div class="section">
-                    <h2><i class="fas fa-cog"></i> Vérifications techniques</h2>
-                    
-                    <div class="step">
-                        <h3><span class="step-number">1</span> Vérifier l'existence du repository</h3>
-                        <p>Assurez-vous que le repository existe sur GitHub :</p>
-                        <code>https://github.com/Yiadh/Yiadh.github.io</code>
-                        <a href="https://github.com/Yiadh/Yiadh.github.io" class="button" target="_blank">
-                            <i class="fab fa-github"></i> Vérifier le repository
-                        </a>
-                    </div>
-                    
-                    <div class="step">
-                        <h3><span class="step-number">2</span> Vérifier le nom du repository</h3>
-                        <p>Le repository doit s'appeler exactement <strong>Yiadh.github.io</strong> (respect de la casse).</p>
-                        <ul class="checklist">
-                            <li>Le nom d'utilisateur doit être "Yiadh"</li>
-                            <li>Le repository doit être "Yiadh.github.io"</li>
-                            <li>Ne pas inclure de caractères spéciaux</li>
-                        </ul>
-                    </div>
+                <div class="about-text">
+                    <h2>Développeur Web Fullstack</h2>
+                    <p>Je suis un développeur web avec 5 ans d'expérience dans la création de sites web et d'applications modernes et responsives. Passionné par les nouvelles technologies, je me spécialise dans le développement front-end et back-end.</p>
+                    <p>J'aime résoudre des problèmes complexes et créer des solutions élégantes qui améliorent l'expérience utilisateur. Mon objectif est de toujours livrer un code propre, efficace et maintenable.</p>
+                    <p>Lorsque je ne code pas, vous me trouverez en train de lire des articles techniques, de suivre des tutoriels ou d'explorer de nouveaux frameworks et langages.</p>
+                    <a href="#" class="btn">Télécharger mon CV</a>
                 </div>
             </div>
-            
-            <div>
-                <div class="section">
-                    <h2><i class="fas fa-wrench"></i> Solutions</h2>
-                    
-                    <div class="step">
-                        <h3><span class="step-number">1</span> Créer le repository (si nécessaire)</h3>
-                        <p>Si le repository n'existe pas encore :</p>
-                        <ol>
-                            <li>Allez sur <a href="https://github.com/new" target="_blank">github.com/new</a></li>
-                            <li>Nommez-le <strong>Yiadh.github.io</strong></li>
-                            <li>Cochez "Initialize this repository with a README"</li>
-                            <li>Cliquez sur "Create repository"</li>
-                        </ol>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Mes compétences</h2>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
                     </div>
-                    
-                    <div class="step">
-                        <h3><span class="step-number">2</span> Activer GitHub Pages</h3>
-                        <p>Dans les paramètres du repository :</p>
-                        <ol>
-                            <li>Allez dans l'onglet <strong>Settings</strong></li>
-                            <li>Dans la sidebar, cliquez sur <strong>Pages</strong></li>
-                            <li>Sélectionnez la branche <strong>main</strong> ou <strong>master</strong></li>
-                            <li>Cliquez sur <strong>Save</strong></li>
-                        </ol>
-                        <a href="https://github.com/Yiadh/Yiadh.github.io/settings/pages" class="button" target="_blank">
-                            <i class="fas fa-cog"></i> Configurer GitHub Pages
-                        </a>
+                    <h3>HTML5</h3>
+                    <p>Création de structures sémantiques et accessibles pour le web moderne.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-css3-alt"></i>
                     </div>
-                    
-                    <div class="step">
-                        <h3><span class="step-number">3</span> Ajouter un fichier index.html</h3>
-                        <p>Votre repository doit contenir un fichier index.html à la racine :</p>
-                        <code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;title&gt;Mon Portfolio&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Bienvenue sur mon portfolio!&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code>
-                        <a href="https://github.com/Yiadh/Yiadh.github.io" class="button" target="_blank">
-                            <i class="fas fa-plus"></i> Ajouter index.html
-                        </a>
+                    <h3>CSS3</h3>
+                    <p>Design responsive et animations fluides pour une expérience utilisateur optimale.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Développement d'applications interactives et dynamiques avec les technologies modernes.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3>React</h3>
+                    <p>Création d'interfaces utilisateur complexes avec React et son écosystème.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <h3>Node.js</h3>
+                    <p>Développement d'API RESTful et d'applications serveur performantes.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Bases de données</h3>
+                    <p>Conception et optimisation de bases de données SQL et NoSQL.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Mes projets</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Projet 1">
+                    </div>
+                    <div class="project-info">
+                        <h3>Application E-commerce</h3>
+                        <p>Plateforme complète de vente en ligne avec panier, paiement et administration.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">MongoDB</span>
+                        </div>
+                        <a href="#" class="btn">Voir le projet</a>
                     </div>
                 </div>
-                
-                <div class="section">
-                    <h2><i class="fas fa-question-circle"></i> Dépannage avancé</h2>
-                    
-                    <div class="tab-container">
-                        <div class="tabs">
-                            <div class="tab active" data-tab="dns">Problèmes DNS</div>
-                            <div class="tab" data-tab="cache">Cache Navigateur</div>
-                            <div class="tab" data-tab="config">Configuration</div>
-                        </div>
-                        
-                        <div class="tab-content active" id="dns">
-                            <p>Les problèmes DNS peuvent prendre jusqu'à 24 heures pour se résoudre. Pour vérifier :</p>
-                            <code>nslookup yiadh.github.io</code>
-                            <p>Vous devriez voir une adresse IP appartenant à GitHub.</p>
-                        </div>
-                        
-                        <div class="tab-content" id="cache">
-                            <p>Videz le cache de votre navigateur :</p>
-                            <ul>
-                                <li><strong>Chrome/Firefox/Edge :</strong> Ctrl+Shift+Suppr → Effacer les données de navigation</li>
-                                <li><strong>Safari :</strong> Préférences → Confidentialité → Gérer les données de site web</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="tab-content" id="config">
-                            <p>Vérifiez la configuration de votre repository :</p>
-                            <ul class="checklist">
-                                <li>Le repository est public (pas privé)</li>
-                                <li>La branche source est main ou master</li>
-                                <li>Le dossier est / (racine)</li>
-                                <li>Aucune règle de restriction dans les paramètres</li>
-                            </ul>
-                        </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Projet 2">
                     </div>
-                    
-                    <div class="alert danger">
-                        <strong>Si rien ne fonctionne :</strong> Contactez le support GitHub en fournissant le nom de votre repository et une description du problème.
+                    <div class="project-info">
+                        <h3>Plateforme de réservation</h3>
+                        <p>Système de réservation en temps réel avec calendrier et notifications.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">Express</span>
+                            <span class="project-tag">MySQL</span>
+                        </div>
+                        <a href="#" class="btn">Voir le projet</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80" alt="Projet 3">
+                    </div>
+                    <div class="project-info">
+                        <h3>Dashboard Analytique</h3>
+                        <p>Visualisation de données complexes avec graphiques interactifs et filtres.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">D3.js</span>
+                            <span class="project-tag">Python</span>
+                        </div>
+                        <a href="#" class="btn">Voir le projet</a>
                     </div>
                 </div>
             </div>
         </div>
-        
-        <footer>
-            <p>© 2023 - Diagnostic GitHub Pages - Yiadh.github.io</p>
-            <p>Cette page est un guide de dépannage, elle n'est pas affiliée à GitHub</p>
-        </footer>
-    </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Me contacter</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Discutons de votre projet</h3>
+                    <p>Je suis toujours ouvert à discuter de nouvelles opportunités et idées de projets. N'hésitez pas à me contacter pour toute question ou collaboration.</p>
+                    <div class="contact-details">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Paris, France</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@example.com</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <span>+33 6 12 34 56 78</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Votre nom" required>
+                        <input type="email" placeholder="Votre email" required>
+                        <input type="text" placeholder="Sujet" required>
+                        <textarea placeholder="Votre message" required></textarea>
+                        <button type="submit" class="btn">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">Portfolio</div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Alex Martin. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const testButton = document.getElementById('testButton');
-            const testResult = document.getElementById('testResult');
-            const testOutput = document.getElementById('testOutput');
-            const statusDot = document.getElementById('statusDot');
-            const statusText = document.getElementById('statusText');
-            
-            // Gestion des onglets
-            const tabs = document.querySelectorAll('.tab');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    // Désactiver tous les onglets
-                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                    
-                    // Activer l'onglet cliqué
-                    tab.classList.add('active');
-                    document.getElementById(tab.dataset.tab).classList.add('active');
-                });
+        // Menu mobile
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.querySelector('i').classList.toggle('fa-bars');
+            menuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+                menuBtn.querySelector('i').classList.remove('fa-times');
             });
-            
-            // Simulation du test de diagnostic
-            testButton.addEventListener('click', () => {
-                testButton.disabled = true;
-                testButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Test en cours...';
-                
-                setTimeout(() => {
-                    testResult.style.display = 'block';
-                    testOutput.innerHTML = `
-                        <ul class="checklist">
-                            <li class="invalid">Repository non trouvé à https://github.com/Yiadh/Yiadh.github.io</li>
-                            <li class="invalid">Erreur DNS : le domaine n'est pas accessible</li>
-                            <li class="invalid">GitHub Pages n'est pas activé pour ce repository</li>
-                            <li>Connexion générale à GitHub : OK</li>
-                        </ul>
-                        <div class="alert">
-                            <strong>Conclusion :</strong> Le repository "Yiadh.github.io" n'existe pas ou n'est pas correctement configuré.
-                        </div>
-                    `;
-                    
-                    statusDot.style.background = 'var(--danger)';
-                    statusText.textContent = 'Site inaccessible - Repository manquant';
-                    
-                    testButton.innerHTML = '<i class="fas fa-redo"></i> Relancer le test';
-                    testButton.disabled = false;
-                }, 2000);
+        });
+        
+        // Animation au défilement
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
             });
-            
-            // Lancer le test automatiquement après 1s
-            setTimeout(() => {
-                testButton.click();
-            }, 1000);
+        }, observerOptions);
+        
+        document.querySelectorAll('.skill-item, .project-card').forEach(item => {
+            observer.observe(item);
         });
     </script>
 </body>
